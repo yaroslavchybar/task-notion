@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="Content-Security-Policy"
+    content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com;">
+  <title>Notion Task Floater</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+  <div id="app">
+    <!-- Collapsed Bar View -->
+    <div id="collapsed-bar" class="collapsed-bar"></div>
+
+    <!-- Expanded View -->
+    <div id="expanded-view" class="expanded-view hidden"></div>
+
+    <!-- Active Task View (when timer is running) -->
+    <div id="active-task-view" class="active-task-view hidden"></div>
+  </div>
+
+  <!-- Components -->
+  <script src="components/TaskBar.js"></script>
+  <script src="components/TaskList.js"></script>
+  <script src="components/ActiveTask.js"></script>
+
+  <!-- Main App -->
+  <script src="tauri-bridge.js"></script>
+  <script src="app.js"></script>
+</body>
+
+</html>

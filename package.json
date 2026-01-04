@@ -1,0 +1,21 @@
+{
+  "name": "notion-task-floater",
+  "version": "1.0.0",
+  "description": "Floating task manager connected to Notion",
+  "scripts": {
+    "dev": "tauri dev",
+    "build": "tauri build"
+  },
+  "keywords": [
+    "notion",
+    "tasks",
+    "tauri",
+    "floating"
+  ],
+  "devDependencies": {
+    "@tauri-apps/cli": "^2.9.6"
+  },
+  "dependencies": {
+    "@tauri-apps/api": "^2.9.1"
+  }
+}

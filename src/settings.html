@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="Content-Security-Policy"
+        content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com;">
+    <title>Settings - Notion Task Floater</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --bg-primary: #141928;
+            --bg-secondary: #1e2337;
+            --text-primary: #ffffff;
+            --text-secondary: rgba(255, 255, 255, 0.7);
+            --text-muted: rgba(255, 255, 255, 0.5);
+            --accent-blue: #3b82f6;
+            --accent-green: #4ade80;
+            --accent-red: #f87171;
+            --accent-orange: #fb923c;
+            --border-color: rgba(255, 255, 255, 0.08);
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .header {
+            padding: 16px 20px;
+            border-bottom: 1px solid var(--border-color);
+            -webkit-app-region: drag;
+            -webkit-user-select: none;
+            user-select: none;
+        }
+
+        .header h1 {
+            font-size: 16px;
+            font-weight: 600;
+            pointer-events: none;
+        }
+
+        .content {
+            flex: 1;
+            padding: 20px;
+        }
+
+        .section {
+            margin-bottom: 24px;
+        }
+
+        .section h2 {
+            font-size: 13px;
+            font-weight: 600;
+            margin-bottom: 6px;
+        }
+
+        .section-hint {
+            font-size: 12px;
+            color: var(--text-muted);
+            margin-bottom: 16px;
+        }
+
+        .field {
+            margin-bottom: 16px;
+        }
+
+        .field label {
+            display: block;
+            font-size: 12px;
+            font-weight: 500;
+            color: var(--text-secondary);
+            margin-bottom: 6px;
+        }
+
+        .field input {
+            width: 100%;
+            background: var(--bg-secondary);
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            padding: 10px 12px;
+            font-size: 13px;
+            color: var(--text-primary);
+            outline: none;
+            transition: all 0.2s ease;
+            font-family: 'Monaco', 'Consolas', monospace;
+            -webkit-app-region: no-drag;
+        }
+
+        .field input:focus {
+            border-color: var(--accent-blue);
+            box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.15);
+        }
+
+        .field input::placeholder {
+            color: var(--text-muted);
+        }
+
+        .field-hint {
+            font-size: 11px;
+            color: var(--text-muted);
+            margin-top: 6px;
+        }
+
+        .checkbox-field {
+            margin-top: 20px;
+            padding-top: 16px;
+            border-top: 1px solid var(--border-color);
+        }
+
+        .checkbox-label {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            cursor: pointer;
+            -webkit-app-region: no-drag;
+        }
+
+        .checkbox-label input[type="checkbox"] {
+            width: 18px;
+            height: 18px;
+            accent-color: var(--accent-blue);
+            cursor: pointer;
+        }
+
+        .checkbox-text {
+            font-size: 13px;
+            color: var(--text-secondary);
+        }
+
+        .status {
+            min-height: 36px;
+            font-size: 12px;
+            font-weight: 500;
+            text-align: center;
+            padding: 10px;
+            border-radius: 8px;
+            margin-top: 8px;
+        }
+
+        .status.pending {
+            background: rgba(251, 146, 60, 0.15);
+            color: var(--accent-orange);
+        }
+
+        .status.success {
+            background: rgba(74, 222, 128, 0.15);
+            color: var(--accent-green);
+        }
+
+        .status.error {
+            background: rgba(248, 113, 113, 0.15);
+            color: var(--accent-red);
+        }
+
+        .footer {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 16px 20px;
+            border-top: 1px solid var(--border-color);
+            gap: 10px;
+        }
+
+        .footer-right {
+            display: flex;
+            gap: 10px;
+        }
+
+        .btn {
+            padding: 8px 16px;
+            font-size: 13px;
+            font-weight: 500;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            border: none;
+            -webkit-app-region: no-drag;
+        }
+
+        .btn.primary {
+            background: var(--accent-blue);
+            color: white;
+        }
+
+        .btn.primary:hover {
+            background: #2563eb;
+        }
+
+        .btn.primary:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        .btn.secondary {
+            background: rgba(255, 255, 255, 0.08);
+            color: var(--text-secondary);
+            border: 1px solid var(--border-color);
+        }
+
+        .btn.secondary:hover {
+            background: rgba(255, 255, 255, 0.12);
+            color: var(--text-primary);
+        }
+
+        .btn.secondary:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="header">
+        <h1>Settings</h1>
+    </div>
+
+    <div class="content">
+        <div class="section">
+            <h2>Notion Integration</h2>
+            <p class="section-hint">Connect to your Notion database to sync tasks.</p>
+        </div>
+
+        <div class="field">
+            <label for="notion-token">Notion API Token</label>
+            <input type="password" id="notion-token" placeholder="secret_xxxxxxxxxxxxx" autocomplete="off">
+            <p class="field-hint">Get this from notion.so/my-integrations</p>
+        </div>
+
+        <div class="field">
+            <label for="notion-database-id">Database ID</label>
+            <input type="text" id="notion-database-id" placeholder="xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx"
+                autocomplete="off">
+            <p class="field-hint">From your database URL: notion.so/[DATABASE_ID]</p>
+        </div>
+
+        <div class="field checkbox-field">
+            <label class="checkbox-label">
+                <input type="checkbox" id="launch-startup">
+                <span class="checkbox-text">Launch on Windows startup</span>
+            </label>
+        </div>
+
+        <div class="status" id="status"></div>
+    </div>
+
+    <div class="footer">
+        <button class="btn secondary" id="test-btn">Test Connection</button>
+        <div class="footer-right">
+            <button class="btn secondary" id="cancel-btn">Cancel</button>
+            <button class="btn primary" id="save-btn">Save</button>
+        </div>
+    </div>
+
+    <script src="tauri-bridge.js"></script>
+    <script src="settings.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="Content-Security-Policy"
+        content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com;">
+    <title>Quick Menu - Notion Task Floater</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --bg-primary: #141928;
+            --bg-secondary: #1e2337;
+            --text-primary: #ffffff;
+            --text-secondary: rgba(255, 255, 255, 0.7);
+            --text-muted: rgba(255, 255, 255, 0.5);
+            --accent-blue: #3b82f6;
+            --border-color: rgba(255, 255, 255, 0.08);
+            --radius: 14px;
+        }
+
+        html,
+        body {
+            width: 100%;
+            height: 100%;
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: transparent;
+            color: var(--text-primary);
+        }
+
+        .shell {
+            width: 100%;
+            height: 100%;
+            background: var(--bg-primary);
+            border-radius: var(--radius);
+            border: 1px solid var(--border-color);
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .header {
+            padding: 12px 14px;
+            border-bottom: 1px solid var(--border-color);
+            -webkit-app-region: drag;
+            user-select: none;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .title {
+            font-size: 13px;
+            font-weight: 700;
+            pointer-events: none;
+        }
+
+        .close-btn {
+            width: 26px;
+            height: 26px;
+            border-radius: 10px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            background: transparent;
+            border: 1px solid transparent;
+            color: rgba(255, 255, 255, 0.75);
+            cursor: pointer;
+            -webkit-app-region: no-drag;
+            transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+        }
+
+        .close-btn:hover {
+            background: rgba(255, 255, 255, 0.06);
+            border-color: rgba(255, 255, 255, 0.08);
+            color: rgba(255, 255, 255, 0.95);
+        }
+
+        .content {
+            flex: 1;
+            padding: 10px;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            overflow-y: auto;
+        }
+
+        .content::-webkit-scrollbar {
+            width: 6px;
+        }
+
+        .content::-webkit-scrollbar-track {
+            background: transparent;
+        }
+
+        .content::-webkit-scrollbar-thumb {
+            background: rgba(255, 255, 255, 0.08);
+            border-radius: 3px;
+        }
+
+        .content::-webkit-scrollbar-thumb:hover {
+            background: rgba(255, 255, 255, 0.2);
+        }
+
+        .btn {
+            width: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            padding: 10px 10px;
+            border-radius: 10px;
+            background: var(--bg-secondary);
+            border: 1px solid var(--border-color);
+            color: var(--text-primary);
+            font-size: 13px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background 0.15s ease, border-color 0.15s ease;
+            -webkit-app-region: no-drag;
+        }
+
+        .btn:hover {
+            background: rgba(255, 255, 255, 0.08);
+        }
+
+        .menu-group {
+            display: flex;
+            flex-direction: column;
+            gap: 0;
+        }
+
+        .submenu {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            border-radius: 12px;
+            padding: 0;
+            background: transparent;
+            border: 0 solid transparent;
+            margin-top: 0;
+            max-height: 0;
+            opacity: 0;
+            overflow: hidden;
+            pointer-events: none;
+            transform: translateY(-4px);
+            transition: max-height 0.18s ease, opacity 0.18s ease, transform 0.18s ease, padding 0.18s ease, border-width 0.18s ease, background 0.18s ease, margin-top 0.18s ease;
+        }
+
+        .menu-group:hover .submenu,
+        .menu-group:focus-within .submenu {
+            max-height: 160px;
+            opacity: 1;
+            pointer-events: auto;
+            transform: translateY(0);
+            margin-top: 8px;
+            padding: 8px;
+            background: rgba(255, 255, 255, 0.03);
+            border-width: 1px;
+            border-color: var(--border-color);
+        }
+
+        .sub-btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 8px 10px;
+            border-radius: 999px;
+            background: rgba(255, 255, 255, 0.04);
+            border: 1px solid var(--border-color);
+            color: rgba(255, 255, 255, 0.9);
+            font-size: 12px;
+            font-weight: 700;
+            cursor: pointer;
+            -webkit-app-region: no-drag;
+            transition: background 0.15s ease, border-color 0.15s ease;
+        }
+
+        .sub-btn:hover {
+            background: rgba(255, 255, 255, 0.08);
+            border-color: rgba(255, 255, 255, 0.14);
+        }
+
+        .kbd {
+            font-size: 11px;
+            font-weight: 700;
+            color: var(--text-muted);
+        }
+    </style>
+</head>
+
+<body>
+    <div class="shell">
+        <div class="header">
+            <div class="title">Quick Menu</div>
+            <button class="close-btn" data-action="close" aria-label="Close">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <line x1="18" y1="6" x2="6" y2="18"></line>
+                    <line x1="6" y1="6" x2="18" y2="18"></line>
+                </svg>
+            </button>
+        </div>
+        <div class="content">
+            <div class="menu-group">
+                <button class="btn" data-action="hide" data-duration="5000">
+                    <span>Hide for 5s</span>
+                </button>
+                <div class="submenu">
+                    <button class="sub-btn" data-action="hide" data-duration="10000">10s</button>
+                    <button class="sub-btn" data-action="hide" data-duration="30000">30s</button>
+                    <button class="sub-btn" data-action="hide" data-duration="60000">1m</button>
+                    <button class="sub-btn" data-action="hide" data-duration="300000">5m</button>
+                </div>
+            </div>
+
+            <div class="menu-group">
+                <button class="btn" data-action="hide" data-duration="600000">
+                    <span>Snooze 10m</span>
+                </button>
+                <div class="submenu">
+                    <button class="sub-btn" data-action="hide" data-duration="300000">5m</button>
+                    <button class="sub-btn" data-action="hide" data-duration="600000">10m</button>
+                    <button class="sub-btn" data-action="hide" data-duration="1800000">30m</button>
+                    <button class="sub-btn" data-action="hide" data-duration="3600000">1h</button>
+                </div>
+            </div>
+
+            <button class="btn" data-action="toggle">
+                <span>Toggle visibility</span>
+                <span class="kbd">Ctrl+Alt+H</span>
+            </button>
+            <button class="btn" data-action="settings">
+                <span>Settings</span>
+            </button>
+            <button class="btn" data-action="quit">
+                <span>Quit</span>
+                <span class="kbd">Alt+F4</span>
+            </button>
+        </div>
+    </div>
+
+    <script src="tauri-bridge.js"></script>
+    <script src="snooze.js"></script>
+</body>
+
+</html>
